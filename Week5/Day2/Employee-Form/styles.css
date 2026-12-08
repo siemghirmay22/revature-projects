@@ -1,0 +1,138 @@
+/* CSS Variables */
+:root {
+  --primary: #3b2a8f;
+  --primary-dark: #1e1b5e;
+  --background: #f7f7fb;
+  --text: #1f2333;
+  --border: #85859c;
+}
+
+/* Element Selectors */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  font-family: "Segoe UI", sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--background);
+}
+
+h1, legend {
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+/* Sibling Selector: only the <p> right after the <h1> */
+h1 + p {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+/* Box Model */
+fieldset {
+  margin: 0 0 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid #e3e3ee;
+  border-radius: 12px;
+  background-color: white;
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Grid: two columns of fields */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+/* Child Selector: field titles, not the radio/checkbox labels */
+.field > label {
+  display: block;
+  font-weight: 600;
+}
+
+/* Inputs inherit the page font */
+input, select, textarea, button {
+  font: inherit;
+}
+
+/* Attribute Selectors */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+input[type="file"],
+input[type="range"] {
+  width: 100%;
+}
+
+label[for="experience"] {
+  display: inline-block;
+}
+
+/* Flexbox: radio and checkbox rows, and the buttons */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.options input + label {
+  margin-right: 0.75rem;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Cascade and Specificity: .btn-primary (10) overrides button (1) */
+.btn-primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+button {
+  padding: 0.6rem 1.4rem;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background-color: white;
+  color: var(--primary);
+}
+
+/* Pseudo-classes */
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--primary);
+}
+
+/* Responsive: one column on phones */
+@media (max-width: 600px) {
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+}
