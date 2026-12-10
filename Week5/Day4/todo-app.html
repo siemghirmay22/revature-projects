@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Task List</title>
+
+    <style>
+        body {
+            font-family: Verdana, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .box {
+            max-width: 420px;
+            margin: 40px auto;
+            padding: 25px;
+            background-color: white;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            color: darkslateblue;
+        }
+
+        #newTask {
+            padding: 8px;
+            width: 60%;
+        }
+
+        button {
+            padding: 8px 12px;
+            background-color: darkslateblue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        ul {
+            padding: 0;
+        }
+
+        li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .finished {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>My Task List</h2>
+
+        <input type="text" id="newTask" placeholder="Type a task (25 characters max)">
+        <button id="addBtn">Add</button>
+
+        <p id="statusMsg"></p>
+        <ul id="todoList"></ul>
+    </div>
+
+    <script>
+        // Array that holds every task.
+        let todoItems = [];
+
+        // Grab the elements from the page.
+        let newTask = document.getElementById("newTask");
+        let addBtn = document.getElementById("addBtn");
+        let todoList = document.getElementById("todoList");
+        let statusMsg = document.getElementById("statusMsg");
+
+        // Run createTask when Add is clicked.
+        addBtn.addEventListener("click", createTask);
+
+        function createTask() {
+            let text = newTask.value.trim();
+
+            if (text === "") {
+                setStatus("You can't add an empty task.", "red");
+                return;
+            }
+
+            if (text.length > 25) {
+                setStatus("Tasks can only be 25 characters or less.", "red");
+                return;
+            }
+
+            todoItems.push({ title: text, done: false });
+
+            newTask.value = "";
+            renderList();
+            setStatus("New task added.", "green");
+        }
+
+        function renderList() {
+            todoList.innerHTML = "";
+
+            for (let i = 0; i < todoItems.length; i++) {
+                let item = document.createElement("li");
+                let check = document.createElement("input");
+                let label = document.createElement("span");
+                let removeBtn = document.createElement("button");
+
+                check.type = "checkbox";
+                check.checked = todoItems[i].done;
+
+                label.textContent = todoItems[i].title;
+
+                if (todoItems[i].done) {
+                    label.className = "finished";
+                }
+
+                check.addEventListener("change", function () {
+                    toggleDone(i);
+                });
+
+                removeBtn.textContent = "Remove";
+                removeBtn.addEventListener("click", function () {
+                    removeTask(i);
+                });
+
+                item.appendChild(check);
+                item.appendChild(label);
+                item.appendChild(removeBtn);
+                todoList.appendChild(item);
+            }
+        }
+
+        function toggleDone(index) {
+            todoItems[index].done = !todoItems[index].done;
+            renderList();
+
+            if (todoItems[index].done) {
+                setStatus("Nice, task finished!", "green");
+            } else {
+                setStatus("Task moved back to not done.", "green");
+            }
+        }
+
+        function removeTask(index) {
+            todoItems.splice(index, 1);
+            renderList();
+            setStatus("Task removed.", "green");
+        }
+
+        function setStatus(text, color) {
+            statusMsg.textContent = text;
+            statusMsg.style.color = color;
+        }
+    </script>
+</body>
+</html>
