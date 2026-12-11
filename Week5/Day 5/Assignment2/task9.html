@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Task 9 - async await</title>
+</head>
+<body>
+    <h2>Get Post (async / await)</h2>
+    Post ID:
+    <input type="number" id="postId">
+    <button onclick="getPostAsync(document.getElementById('postId').value)">Get Post</button>
+    <button onclick="loadThreePosts()">Load Posts 1, 2, 3</button>
+
+    <p id="loading" style="display: none;">Loading...</p>
+    <div id="result"></div>
+
+    <script src="task9.js"></script>
+</body>
+</html>
