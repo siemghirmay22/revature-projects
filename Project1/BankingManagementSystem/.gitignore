@@ -1,0 +1,6 @@
+target/
+banking.log*
+resources/db.properties
+.settings/
+.classpath
+.project
