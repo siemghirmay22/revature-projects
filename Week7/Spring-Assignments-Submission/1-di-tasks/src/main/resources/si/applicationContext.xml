@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+  <bean id="address" class="com.example.si.Address">
+    <property name="street" value="12 MG Road"/>
+    <property name="city" value="Pune"/>
+    <property name="state" value="Maharashtra"/>
+    <property name="pinCode" value="411001"/>
+  </bean>
+
+  <bean id="employee" class="com.example.si.Employee">
+    <property name="id" value="101"/>
+    <property name="name" value="Rahul"/>
+    <property name="salary" value="55000"/>
+    <property name="address" ref="address"/>
+  </bean>
+</beans>
